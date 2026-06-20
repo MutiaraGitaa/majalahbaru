@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNTHETIC PULSE - Beranda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            900: '#4c1d95',
+                        },
+                        accent: {
+                            400: '#e879f9',
+                            500: '#d946ef',
+                            600: '#c026d3',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Georgia', 'ui-serif', 'serif'],
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-serif-display {
+            font-family: 'Playfair Display', serif;
+        }
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+    <nav class="fixed w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center">
+                        <i data-lucide="zap" class="text-white w-5 h-5"></i>
+                    </div>
+                    <span class="font-display font-bold text-xl tracking-wider text-white">SYNTHETIC<span class="text-primary-500">PULSE</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#issues" class="hover:text-primary-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Edisi Majalah</a>
+                        <a href="#workflow" class="hover:text-primary-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Proses Redaksi</a>
+                        <a href="#team" class="hover:text-primary-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Tim Redaksi</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <!-- Mobile menu button -->
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#issues" class="block hover:bg-slate-800 hover:text-primary-400 px-3 py-2 rounded-md text-base font-medium">Edisi Majalah</a>
+                <a href="#workflow" class="block hover:bg-slate-800 hover:text-primary-400 px-3 py-2 rounded-md text-base font-medium">Proses Redaksi</a>
+                <a href="#team" class="block hover:bg-slate-800 hover:text-primary-400 px-3 py-2 rounded-md text-base font-medium">Tim Redaksi</a>
+            </div>
+        </div>
+    </nav>
+    <header class="sticky top-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 z-40 transition-colors duration-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="p-2 bg-gradient-to-br from-primary-600 to-accent-500 rounded-lg text-white shadow-lg shadow-primary-500/30">
+                    <i data-lucide="activity" class="w-6 h-6"></i>
+                </span>
+                <div>
+                    <span class="text-xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-500 font-display">SYNTHETIC PULSE</span>
+                    <span class="block text-[9px] uppercase tracking-widest text-slate-400 font-semibold">Pusat Publikasi Digital</span>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleDarkMode()" class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all" title="Ubah Tema">
+                    <i id="theme-icon" data-lucide="moon" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-6">
+            <h1 class="text-4xl sm:text-6xl font-bold font-display leading-tight">
+                Merekam Jejak <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-500">Realitas Digital</span>
+            </h1>
+            <p class="text-lg text-slate-600 dark:text-slate-400 font-serif">
+                Selamat datang di perpustakaan digital Synthetic Pulse. Eksplorasi kumpulan majalah yang membahas tren teknologi, gaya hidup, dinamika akademik, dan etika di era digital.
+            </p>
+        </div>
+            
+        <section id="issues" class="py-20">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center mb-16">
+                            <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-4">Edisi Majalah</h2>
+                            <div class="w-24 h-1 bg-gradient-to-r from-primary-500 to-accent-500 mx-auto rounded-full"></div>
+                            <p class="mt-4 text-slate-400 max-w-2xl mx-auto">Jelajahi terbitan terbaru kami. Klik untuk membaca artikel lengkap secara interaktif.</p>
+                        </div>
+            
+                        <div class="grid md:grid-cols-2 gap-10 lg:gap-16 max-w-5xl mx-auto">
+                            <div class="group flex flex-col bg-slate-800/50 rounded-3xl border border-slate-700/50 overflow-hidden hover:border-primary-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary-900/20">
+                                <div class="relative aspect-[3/4] overflow-hidden bg-slate-800">
+                                    <img src="Magazine Synthetic Pulse.png" alt="Cover April 2026" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent"></div>
+                                    <div class="absolute bottom-6 left-6 right-6">
+                                        <span class="px-3 py-1 bg-primary-500/20 text-primary-300 border border-primary-500/30 text-xs font-bold uppercase tracking-wider rounded-full backdrop-blur-md">Edisi 01</span>
+                                        <h3 class="mt-3 text-2xl font-serif-display font-bold text-white group-hover:text-primary-300 transition-colors">Techno Manufacture Entertainment</h3>
+                                    </div>
+                                </div>
+                                <div class="p-8 flex-1 flex flex-col">
+                                    <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-1">
+                                        Edisi perdana yang merangkum persimpangan antara pesatnya perkembangan teknologi dan kebutuhan manusia untuk tetap autentik dalam gaya hidup.
+                                    </p>
+                                    <div class="space-y-3 mb-8">
+                                        <h4 class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Sorotan Artikel:</h4>
+                                        <ul class="space-y-2">
+                                            <li class="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300">
+                                                <i data-lucide="check-circle-2" class="w-4 h-4 text-slate-400 mt-0.5 shrink-0"></i>
+                                                <span>Arsitektur Masa Depan: Tren STI 2026</span>
+                                            </li>
+                                            <li class="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300">
+                                                <i data-lucide="check-circle-2" class="w-4 h-4 text-slate-400 mt-0.5 shrink-0"></i>
+                                                <span>The Power of You: Mendobrak Batas Fashion</span>
+                                            </li>
+                                            <li class="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300">
+                                                <i data-lucide="check-circle-2" class="w-4 h-4 text-slate-400 mt-0.5 shrink-0"></i>
+                                                <span>Melampaui Kebisingan Digital (Slow Entertainment)</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                
+                                    <a href="majalah1.html" class="flex items-center justify-center w-full space-x-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium py-3 px-4 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                                        <span>Baca Edisi 01</span>
+                                    </a>
+                                </div>
+                            </div>
+            
+                            <!-- Edisi Mei 2026 -->
+                            <div class="group flex flex-col bg-slate-800/50 rounded-3xl border border-slate-700/50 overflow-hidden hover:border-accent-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-accent-900/20">
+                                <div class="relative aspect-[3/4] overflow-hidden bg-slate-800">
+                                    <img src="COVER.png" alt="Cover Mei 2026" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent"></div>
+                                    <div class="absolute bottom-6 left-6 right-6">
+                                        <span class="px-3 py-1 bg-primary-500/20 text-primary-300 border border-primary-500/30 text-xs font-bold uppercase tracking-wider rounded-full backdrop-blur-md">Edisi 02</span>
+                                        <h3 class="mt-3 text-2xl font-serif-display font-bold text-white group-hover:text-accent-300 transition-colors">Etika Digital dan Media Sosial</h3>
+                                    </div>
+                                </div>
+                                <div class="p-6 flex-1 flex flex-col">
+                                    <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-1">
+                                        Menyelami sisi gelap dan terang dari ruang siber. Edisi ini membedah paradoks privasi, fenomena cancel culture, hingga krisis kesopanan digital di kalangan pelajar.
+                                    </p>
+                                    
+                                    <div class="space-y-3 mb-8">
+                                        <h4 class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Sorotan Artikel:</h4>
+                                        <ul class="space-y-2">
+                                            <li class="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300">
+                                                <i data-lucide="check-circle-2" class="w-4 h-4 text-slate-400 mt-0.5 shrink-0"></i>
+                                                <span>Paradoks Privasi Di Era Eksposur Maksimal</span>
+                                            </li>
+                                            <li class="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300">
+                                                <i data-lucide="check-circle-2" class="w-4 h-4 text-slate-400 mt-0.5 shrink-0"></i>
+                                                <span>Budaya "Cancel Culture": Keadilan Sosial atau Penghakiman Massa?</span>
+                                            </li>
+                                            <li class="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300">
+                                                <i data-lucide="check-circle-2" class="w-4 h-4 text-slate-400 mt-0.5 shrink-0"></i>
+                                                <span>Normalisasi Cyber Bullying Berkedok Kritik</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                
+                                    <a href="majalah2.html" class="flex items-center justify-center w-full space-x-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium py-3 px-4 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                                        <span>Baca Edisi 02</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </section>
+
+        <section id="workflow" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-4">Proses Di Balik Layar</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-primary-500 to-accent-500 mx-auto rounded-full"></div>
+                    <p class="mt-4 text-slate-400 max-w-2xl mx-auto">Mengintip tahapan produksi Synthetic Pulse dari gagasan hingga terbit.</p>
+                </div>
+    
+                <div class="relative max-w-4xl mx-auto">
+                    <!-- Vertical Line -->
+                    <div class="absolute left-[27px] md:left-1/2 top-0 bottom-0 w-0.5 bg-slate-700 transform md:-translate-x-1/2"></div>
+    
+                    <div class="space-y-12 relative z-10">
+                        <!-- Step 1 -->
+                        <div class="relative flex flex-col md:flex-row items-start step-card">
+                            <div class="md:w-1/2 md:text-right md:pr-12 md:pl-0 pl-16 pt-2 md:pt-0 order-2 md:order-1">
+                                <h4 class="text-xl font-bold text-white mb-2 font-display">1. Brainstorming</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Tahap awal dimulai dengan diskusi tim redaksi untuk merancang arah majalah edisi kedua yang berfokus pada integrasi teknologi di dunia modern. Diskusi ini berhasil menetapkan tiga topik utama, yaitu rubrik E-Education yang mengangkat tema "Tech-Enhanced Education: Redefining Learning for the Digital Age", rubrik Cybersecurity yang membedah ancaman digital lewat tema "The Threat Within: Inside the World of Cyber-Attacks and Ransomware", serta rubrik Future Work yang menyoroti sinergi masa depan melalui tema "AI and Human Collaboration: Shaping the Future Together".</p>
+                            </div>
+                            <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 flex items-center justify-center w-14 h-14 rounded-full bg-slate-900 border-4 border-slate-800 shadow-xl z-10 transition-colors duration-300 step-icon group">
+                                <i data-lucide="lightbulb" class="w-6 h-6 text-primary-400 group-hover:text-accent-400"></i>
+                            </div>
+                            <div class="md:w-1/2 order-1 md:order-2"></div>
+                        </div>
+    
+                        <!-- Step 2 -->
+                        <div class="relative flex flex-col md:flex-row items-start step-card">
+                            <div class="md:w-1/2 order-2 md:order-1"></div>
+                            <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 flex items-center justify-center w-14 h-14 rounded-full bg-slate-900 border-4 border-slate-800 shadow-xl z-10 transition-colors duration-300 step-icon group">
+                                <i data-lucide="pen-tool" class="w-6 h-6 text-primary-400 group-hover:text-accent-400"></i>
+                            </div>
+                            <div class="md:w-1/2 md:pl-12 pl-16 pt-2 md:pt-0 order-1 md:order-2">
+                                <h4 class="text-xl font-bold text-white mb-2 font-display">2. Drafting</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Masuk ke tahap penulisan, para jurnalis dan kontributor mulai menyusun draf naskah mentah secara mandiri sesuai dengan fokus artikel masing-masing. Penulis rubrik pendidikan menyusun draf tentang transformasi ruang kelas digital, penulis rubrik keamanan siber merangkum kronologi dan bahaya serangan ransomware yang makin marak, sementara penulis rubrik masa depan kerja menyusun argumen mengenai bagaimana kecerdasan buatan (AI) seharusnya melengkapi kemampuan manusia, bukan menggantikannya.</p>
+                            </div>
+                        </div>
+    
+                        <!-- Step 3 -->
+                        <div class="relative flex flex-col md:flex-row items-start step-card">
+                            <div class="md:w-1/2 md:text-right md:pr-12 md:pl-0 pl-16 pt-2 md:pt-0 order-2 md:order-1">
+                                <h4 class="text-xl font-bold text-white mb-2 font-display">3. Editing</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Draf naskah yang terkumpul kemudian masuk ke proses penyuntingan substansi dan bahasa oleh tim editor untuk memastikan alur tulisan mengalir dan mudah dipahami. Editor melakukan penyelarasan istilah teknis (seperti terminologi AI dan cyber-attacks) agar tetap ramah bagi pembaca awam, memotong kalimat yang bertele-tele, serta berkoordinasi dengan desainer Canva untuk menyesuaikan penempatan teks (copywriting) agar pas dengan estetika visual layout majalah.</p>
+                            </div>
+                            <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 flex items-center justify-center w-14 h-14 rounded-full bg-slate-900 border-4 border-slate-800 shadow-xl z-10 transition-colors duration-300 step-icon group">
+                                <i data-lucide="scissors" class="w-6 h-6 text-primary-400 group-hover:text-accent-400"></i>
+                            </div>
+                            <div class="md:w-1/2 order-1 md:order-2"></div>
+                        </div>
+    
+                        <!-- Step 4 -->
+                        <div class="relative flex flex-col md:flex-row items-start step-card">
+                            <div class="md:w-1/2 order-2 md:order-1"></div>
+                            <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 flex items-center justify-center w-14 h-14 rounded-full bg-slate-900 border-4 border-slate-800 shadow-xl z-10 transition-colors duration-300 step-icon group">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-primary-400 group-hover:text-accent-400"></i>
+                            </div>
+                            <div class="md:w-1/2 md:pl-12 pl-16 pt-2 md:pt-0 order-1 md:order-2">
+                                <h4 class="text-xl font-bold text-white mb-2 font-display">4. Fact Checking</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Tahap krusial ini dilakukan untuk memverifikasi seluruh data, statistik, dan studi kasus yang diangkat di dalam setiap artikel demi menjaga kredibilitas majalah. Tim editor memeriksa ulang akurasi data mengenai tren adopsi teknologi pendidikan terkini, memvalidasi fakta dan jenis-jenis serangan ransomware yang disebutkan, serta memastikan teori atau riset mengenai dampak kolaborasi AI-manusia bersumber dari literatur yang valid dan tepercaya.</p>
+                            </div>
+                        </div>
+    
+                        <!-- Step 5 -->
+                        <div class="relative flex flex-col md:flex-row items-start step-card">
+                            <div class="md:w-1/2 md:text-right md:pr-12 md:pl-0 pl-16 pt-2 md:pt-0 order-2 md:order-1">
+                                <h4 class="text-xl font-bold text-white mb-2 font-display">5. Publish Final</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Setelah seluruh konten dipastikan bebas dari kesalahan tik (typo), lolos uji fakta, dan tata letaknya di Canva sudah rapi serta presisi, majalah dinyatakan siap rilis. Langkah terakhir adalah melakukan ekspor dokumen dari Canva ke format PDF interaktif atau Flipbook, lalu mendistribusikannya melalui platform penerbitan digital agar bisa dibaca dan diakses secara luas oleh target pembaca.</p>
+                            </div>
+                            <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 flex items-center justify-center w-14 h-14 rounded-full bg-primary-600 shadow-[0_0_15px_rgba(139,92,246,0.5)] z-10 transition-transform duration-300 step-icon">
+                                <i data-lucide="rocket" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <div class="md:w-1/2 order-1 md:order-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- PREMIUM MAGAZINE PAGE: EDITORIAL CREW & CLOSING QUOTES -->
+<section id="team" class="max-w-5xl mx-auto bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-800/80 overflow-hidden transition-all duration-300 hover:shadow-primary-500/5">
+        
+        <!-- Floating Badge -->
+        <div class="absolute bottom-6 left-8 sm:left-12 z-20">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-primary-500/10 text-primary-600 dark:text-primary-400 backdrop-blur-md border border-primary-500/20">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Behind The Pulse
+            </span>
+        </div>
+    </div>
+
+    <!-- Page Content (Two Columns Layout) -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-0 relative">
+        
+        <!-- LEFT COLUMN: EDITORIAL CREW (Takes 7 Cols) -->
+        <div class="md:col-span-7 p-8 sm:p-12 flex flex-col justify-between">
+            <div>
+                <!-- Elegant Headline -->
+                <div class="relative mb-12">
+                    <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-slate-950 dark:text-white font-serif" style="font-family: 'Playfair Display', serif;">
+                        Editorial Crew
+                    </h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-primary-600 to-accent-500 mt-3 rounded-full"></div>
+                </div>
+
+                <!-- Crew Cards Grid/List -->
+                <div class="space-y-4">
+                    
+                    <!-- Syifa (Ketua) -->
+                    <div class="group flex items-center justify-between p-4 rounded-2xl border border-slate-100 dark:border-slate-800/60 bg-slate-50/50 dark:bg-slate-900/40 hover:bg-white dark:hover:bg-slate-800 hover:shadow-xl hover:shadow-slate-200/50 dark:hover:shadow-none hover:-translate-y-0.5 transition-all duration-300">
+                        <div class="flex items-center space-x-4">
+                            <div class="relative">
+                                <img src="https://ui-avatars.com/api/?name=Syifa+Nurul&background=7c3aed&color=fff&bold=true" alt="Syifa" class="w-12 h-12 rounded-full object-cover shadow-inner ring-2 ring-primary-500/20 group-hover:ring-primary-500 transition-all">
+                                </span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 dark:text-slate-100 text-base group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">Syifa Nurul Istiqamah</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Ketua Redaksi</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg">Ketua</span>
+                    </div>
+
+                    <!-- Mute (Penulis) -->
+                    <div class="group flex items-center justify-between p-4 rounded-2xl border border-slate-100 dark:border-slate-800/60 bg-slate-50/50 dark:bg-slate-900/40 hover:bg-white dark:hover:bg-slate-800 hover:shadow-xl hover:shadow-slate-200/50 dark:hover:shadow-none hover:-translate-y-0.5 transition-all duration-300">
+                        <div class="flex items-center space-x-4">
+                            <img src="https://ui-avatars.com/api/?name=Mutiara+Gita&background=d946ef&color=fff&bold=true" alt="Mute" class="w-12 h-12 rounded-full object-cover shadow-inner ring-2 ring-accent-500/20 group-hover:ring-accent-500 transition-all">
+                            <div>
+                                <h3 class="font-bold text-slate-900 dark:text-slate-100 text-base group-hover:text-accent-600 dark:group-hover:text-accent-400 transition-colors">Mutiara Gita Khaerani</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Kontributor Konten</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg">Penulis</span>
+                    </div>
+
+                    <!-- Bila (Editor) -->
+                    <div class="group flex items-center justify-between p-4 rounded-2xl border border-slate-100 dark:border-slate-800/60 bg-slate-50/50 dark:bg-slate-900/40 hover:bg-white dark:hover:bg-slate-800 hover:shadow-xl hover:shadow-slate-200/50 dark:hover:shadow-none hover:-translate-y-0.5 transition-all duration-300">
+                        <div class="flex items-center space-x-4">
+                            <img src="https://ui-avatars.com/api/?name=Nabilla&background=0ea5e9&color=fff&bold=true" alt="Bila" class="w-12 h-12 rounded-full object-cover shadow-inner ring-2 ring-blue-500/20 group-hover:ring-blue-500 transition-all">
+                            <div>
+                                <h3 class="font-bold text-slate-900 dark:text-slate-100 text-base group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Nabilla Artamelia</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Penyelaras Bahasa & Fakta</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg">Editor</span>
+                    </div>
+
+                    <!-- Aisyah (Layout) -->
+                    <div class="group flex items-center justify-between p-4 rounded-2xl border border-slate-100 dark:border-slate-800/60 bg-slate-50/50 dark:bg-slate-900/40 hover:bg-white dark:hover:bg-slate-800 hover:shadow-xl hover:shadow-slate-200/50 dark:hover:shadow-none hover:-translate-y-0.5 transition-all duration-300">
+                        <div class="flex items-center space-x-4">
+                            <img src="https://ui-avatars.com/api/?name=Aisyah&background=10b981&color=fff&bold=true" alt="Aisyah" class="w-12 h-12 rounded-full object-cover shadow-inner ring-2 ring-emerald-500/20 group-hover:ring-emerald-500 transition-all">
+                            <div>
+                                <h3 class="font-bold text-slate-900 dark:text-slate-100 text-base group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">Aisyah Wulandhari</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Tata Letak & Estetika</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg">Layout</span>
+                    </div>
+
+                    <!-- Yas (Design) -->
+                    <div class="group flex items-center justify-between p-4 rounded-2xl border border-slate-100 dark:border-slate-800/60 bg-slate-50/50 dark:bg-slate-900/40 hover:bg-white dark:hover:bg-slate-800 hover:shadow-xl hover:shadow-slate-200/50 dark:hover:shadow-none hover:-translate-y-0.5 transition-all duration-300">
+                        <div class="flex items-center space-x-4">
+                            <img src="https://ui-avatars.com/api/?name=Yasyfa&background=f97316&color=fff&bold=true" alt="Yas" class="w-12 h-12 rounded-full object-cover shadow-inner ring-2 ring-orange-500/20 group-hover:ring-orange-500 transition-all">
+                            <div>
+                                <h3 class="font-bold text-slate-900 dark:text-slate-100 text-base group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">Addini Yasyfa Salimah</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Visual & Sampul Kreatif</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg">Design</span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- MIDDLE GRADIENT DIVIDER (Hidden on Mobile) -->
+        <div class="hidden md:block md:col-span-1 justify-self-center relative w-px h-5/6 my-auto bg-gradient-to-b from-transparent via-slate-200 dark:via-slate-800 to-transparent"></div>
+
+        <!-- RIGHT COLUMN: ARTISTIC CLOSING QUOTES (Takes 4 Cols) -->
+        <div class="md:col-span-4 p-8 sm:p-12 flex flex-col items-center justify-center relative bg-gradient-to-br from-slate-50 via-white to-slate-100/50 dark:from-slate-900/50 dark:via-slate-900 dark:to-slate-950/30">
+            
+            <!-- Abstract Background Graphic Element inside Quote Box -->
+            <div class="absolute inset-0 opacity-5 pointer-events-none flex items-center justify-center">
+                <i data-lucide="cpu" class="w-48 h-48 text-primary-500"></i>
+            </div>
+
+            <div class="relative w-full max-w-sm text-center space-y-6 z-10 group">
+                <!-- Large Elegant Open Quote -->
+                <span class="block text-7xl text-primary-500/20 dark:text-primary-400/10 font-serif -mb-10 text-left transform group-hover:-translate-x-2 transition-transform duration-300" style="font-family: 'Playfair Display', serif;">&ldquo;</span>
+                
+                <!-- Main Quote Text -->
+                <p class="text-2xl sm:text-3xl font-serif text-slate-900 dark:text-white leading-relaxed tracking-wide italic font-medium" style="font-family: 'Playfair Display', serif;">
+                    Technology isn't <br class="hidden sm:inline"> just a tool; <br>
+                    it is <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-500 font-bold">language</span> of <br class="hidden sm:inline"> our future.
+                </p>
+                
+                <!-- Large Elegant Close Quote -->
+                <span class="block text-7xl text-primary-500/20 dark:text-primary-400/10 font-serif -mt-6 text-right transform group-hover:translate-x-2 transition-transform duration-300" style="font-family: 'Playfair Display', serif;">&rdquo;</span>
+            </div>
+
+        </div>
+        
+    </div>
+</section>
+        </div>
+    </main>
+
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 mt-auto transition-colors duration-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 dark:text-slate-500">
+            <div class="flex items-center space-x-2">
+                <i data-lucide="activity" class="w-4 h-4"></i>
+                <span class="font-bold tracking-wider font-display text-slate-600 dark:text-slate-300">SYNTHETIC PULSE</span>
+            </div>
+            <span>&copy; 2026 Synthetic Pulse Magazine • Semua hak dilindungi.</span>
+        </div>
+    </footer>
+
+    <script>
+        // Init Icons
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+
+        // Dark Mode Logic
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            updateThemeIcon(true);
+        } else {
+            document.documentElement.classList.remove('dark');
+            updateThemeIcon(false);
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.theme = isDark ? 'dark' : 'light';
+            updateThemeIcon(isDark);
+        }
+
+        function updateThemeIcon(isDark) {
+            const icon = document.getElementById('theme-icon');
+            if (isDark) {
+                icon.setAttribute('data-lucide', 'sun');
+            } else {
+                icon.setAttribute('data-lucide', 'moon');
+            }
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
